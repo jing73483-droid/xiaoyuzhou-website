@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>centripol · 面向国内 ToB 的差异化竞争分析</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1a1d24; --muted:#6b7280;
+    --accent:#2563eb; --accent-ink:#ffffff;
+    --p0:#dc2626; --p1:#2563eb; --p2:#9ca3af;
+    --line:#e5e7eb; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:40px 24px 80px;}
+
+  /* Header */
+  header{margin-bottom:28px;}
+  .kicker{font-size:13px; letter-spacing:.08em; color:var(--accent); font-weight:700; text-transform:uppercase;}
+  h1{font-size:30px; line-height:1.25; margin:8px 0 10px; font-weight:800;}
+  .sub{color:var(--muted); font-size:15px;}
+
+  /* Hero thesis */
+  .hero{
+    background:linear-gradient(135deg,#0f1c3f 0%,#1e3a8a 55%,#2563eb 100%);
+    color:#fff; border-radius:var(--radius); padding:30px 32px; margin-bottom:28px;
+  }
+  .hero .tag{display:inline-block; font-size:12px; letter-spacing:.06em; background:rgba(255,255,255,.15);
+    padding:4px 10px; border-radius:999px; margin-bottom:14px;}
+  .hero h2{font-size:22px; line-height:1.35; font-weight:800; margin-bottom:16px;}
+  .hero .facts{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .fact{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:10px; padding:14px;}
+  .fact b{display:block; font-size:20px; margin-bottom:4px;}
+  .fact span{font-size:13px; opacity:.85;}
+  @media(max-width:640px){ .hero .facts{grid-template-columns:1fr;} }
+
+  /* Section */
+  section{margin-bottom:36px;}
+  .sec-title{display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+  .sec-title .no{width:26px; height:26px; border-radius:8px; background:var(--accent); color:#fff;
+    display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; flex:none;}
+  .sec-title h2{font-size:20px; font-weight:800;}
+
+  /* Trend cards */
+  .trends{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media(max-width:760px){ .trends{grid-template-columns:1fr;} }
+  .trend{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px;}
+  .trend h3{font-size:15px; margin-bottom:8px; font-weight:700;}
+  .trend p{font-size:13.5px; color:var(--muted);}
+  .trend b{color:var(--ink);}
+
+  /* Positioning callout */
+  .position{background:#eef4ff; border:1px solid #c7d8ff; border-radius:var(--radius); padding:20px 24px;}
+  .position .no{font-size:13px; color:var(--accent); font-weight:700; margin-bottom:6px;}
+  .position p{font-size:16px; font-weight:600;}
+  .position .chain{font-size:14px; color:#334155; margin-top:8px;}
+
+  /* Compare table */
+  table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); overflow:hidden; font-size:13.5px;}
+  thead th{background:#f0f3f9; text-align:left; padding:12px 14px; font-weight:700; border-bottom:1px solid var(--line);}
+  tbody td{padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  td.dim{font-weight:600; color:#374151; white-space:nowrap;}
+  .me{background:#eef4ff;}
+
+  /* Six dimensions */
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  @media(max-width:760px){ .grid{grid-template-columns:1fr;} }
+  .dim-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px;}
+  .dim-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;}
+  .dim-head h3{font-size:15.5px; font-weight:700;}
+  .badge{font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; color:#fff;}
+  .badge.p0{background:var(--p0);} .badge.p1{background:var(--p1);} .badge.p2{background:var(--p2);}
+  .dim-card p{font-size:13.5px; color:#374151;}
+  .dim-card .why{font-size:12.5px; color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);}
+
+  /* Users */
+  .users{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+  @media(max-width:640px){ .users{grid-template-columns:1fr;} }
+  .user{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px;}
+  .user b{display:block; font-size:14px; margin-bottom:3px;}
+  .user span{font-size:12.5px; color:var(--muted);}
+
+  /* Actions */
+  .action{border-left:4px solid; background:var(--card); border-radius:0 10px 10px 0; padding:12px 16px; margin-bottom:10px;}
+  .action.p0{border-color:var(--p0);} .action.p1{border-color:var(--p1);} .action.p2{border-color:var(--p2);}
+  .action b{font-size:14px; display:block; margin-bottom:2px;}
+  .action span{font-size:12.5px; color:var(--muted);}
+
+  footer{margin-top:40px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Competitive Analysis · 竞品分析</div>
+    <h1>向心北辰 centripol<br>面向国内 ToB 的差异化竞争分析</h1>
+    <div class="sub">对标 OpenRouter / TokenPlus · 分析日期 2026-12-01</div>
+  </header>
+
+  <!-- 一句话判断 -->
+  <div class="hero">
+    <span class="tag">核心判断</span>
+    <h2>卖 Token 不赚钱，卖「智能调度 + 服务」才赚钱</h2>
+    <div class="facts">
+      <div class="fact"><b>71%</b><span>OpenRouter 毛利率（5.5%/8% 通道费，不加价），被 Stripe 以约 70 亿美元收购</span></div>
+      <div class="fact"><b>-24%</b><span>硅基流动毛利率，净亏 3.45 亿 —— 纯转售 Token 的死路</span></div>
+      <div class="fact"><b>结论</b><span>路由层 / 服务层值钱，转售层不值钱 —— 这是定位的第一性原理</span></div>
+    </div>
+  </div>
+
+  <!-- 市场前沿 -->
+  <section>
+    <div class="sec-title"><span class="no">1</span><h2>市场前沿：三条正在发生的变局</h2></div>
+    <div class="trends">
+      <div class="trend">
+        <h3>需求爆发</h3>
+        <p>国内大模型调用量一年 <b>16 倍</b>：2024 年 114 万亿 → 2025 年 <b>1944 万亿 Tokens</b>，2026 预计 4 万亿、营收约 <b>186 亿元</b>。</p>
+      </div>
+      <div class="trend">
+        <h3>合规清洗</h3>
+        <p>灰色低价中转站被<b>网信办首次点名处罚</b>（2026-09），"模型掺水/偷换"被公开审计 → 腾出 <b>信任真空</b>，正是后发者窗口。</p>
+      </div>
+      <div class="trend">
+        <h3>焦点迁移</h3>
+        <p>竞争从「卖多少 Token」转向「卖优质智能」——自动模型路由宣称可<b>降本 50%–75%</b>。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 定位判断 -->
+  <section>
+    <div class="sec-title"><span class="no">2</span><h2>定位判断</h2></div>
+    <div class="position">
+      <div class="no">不做中转站 · 也不止做纯聚合</div>
+      <p>centripol 应定位为「受治理的词元与智能体平台」</p>
+      <div class="chain">聚合平台（统一接入 + 智能路由）→ 智能体服务层（Agent Harness）→ 私有化交付 + 服务变现</div>
+    </div>
+  </section>
+
+  <!-- 竞品速览 -->
+  <section>
+    <div class="sec-title"><span class="no">3</span><h2>竞品速览</h2></div>
+    <table>
+      <thead><tr><th>维度</th><th>centripol（我方）</th><th>OpenRouter</th><th>TokenPlus</th></tr></thead>
+      <tbody>
+        <tr><td class="dim">定位</td><td class="me">词元与智能体基础设施</td><td>AI 模型路由层 / 聚合市场</td><td>一站式 Token 智能调度</td></tr>
+        <tr><td class="dim">模式</td><td class="me">聚合 + 智能体服务层</td><td>纯通道（平台费 5.5%/8%）</td><td>多服务商比价 + 中转</td></tr>
+        <tr><td class="dim">差异化能力</td><td class="me"><b>私有化 + 国产化 + Agent Harness</b></td><td>600+ 模型、区域路由、零留存</td><td>同模型多服务商比价</td></tr>
+        <tr><td class="dim">资本状态</td><td class="me">未公开</td><td>被 Stripe ~70 亿美元收购</td><td>规模未公开</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 差异化六维 -->
+  <section>
+    <div class="sec-title"><span class="no">4</span><h2>差异化六维（核心）</h2></div>
+    <div class="grid">
+
+      <div class="dim-card">
+        <div class="dim-head"><h3>① 合规与国产化</h3><span class="badge p0">P0</span></div>
+        <p>信创适配、数据不出境、等保密评、模型保真不掺水。</p>
+        <div class="why">国内 ToB 第一道闸是合规不是价格，OpenRouter / TokenPlus 都给不了。</div>
+      </div>
+
+      <div class="dim-card">
+        <div class="dim-head"><h3>② 计费透明与模型保真</h3><span class="badge p0">P0</span></div>
+        <p>版本指纹、逐笔对账、失败不计费，把信任做成产品。</p>
+        <div class="why">ToB 选型三硬指标：SLA、计费透明、模型保真。</div>
+      </div>
+
+      <div class="dim-card">
+        <div class="dim-head"><h3>③ 服务深度 + 私有化交付</h3><span class="badge p0">P0</span></div>
+        <p>私有化部署作交付服务，专属 SLA、现场实施。</p>
+        <div class="why">对标 OpenRouter Enterprise，但下沉到国内可交付颗粒度。</div>
+      </div>
+
+      <div class="dim-card">
+        <div class="dim-head"><h3>④ 受治理 Agent Harness</h3><span class="badge p0">P0 · 独有</span></div>
+        <p>权限受控、过程可审计、失败可回滚。</p>
+        <div class="why">独有卡位，命中企业「不敢让 Agent 乱跑」的真实痛点。</div>
+      </div>
+
+      <div class="dim-card">
+        <div class="dim-head"><h3>⑤ 智能路由降本</h3><span class="badge p1">P1</span></div>
+        <p>从「卖多少」转向「卖最优智能」，量化降本成效。</p>
+        <div class="why">对标 Fireworks Nexus 自动路由降本 50%–75%。</div>
+      </div>
+
+      <div class="dim-card">
+        <div class="dim-head"><h3>⑥ 生态绑定</h3><span class="badge p1">P1</span></div>
+        <p>应用能力上平台 + 客服引导 + 老客连带 + 谈 Agent 单子。</p>
+        <div class="why">服务为主、Token 为辅，把一次性卖 Token 变成复利。</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 目标用户 -->
+  <section>
+    <div class="sec-title"><span class="no">5</span><h2>目标付费用户（国内 ToB）</h2></div>
+    <div class="users">
+      <div class="user"><b>高合规行业 · P0</b><span>金融/政务/医疗/央国企 —— 私有化 + 国产化 + 数据安全，客单高、粘性强。</span></div>
+      <div class="user"><b>不会用 AI 的中小企业 · P1</b><span>有需求无能力 —— 客服引导消费 + 应用能力上平台。</span></div>
+      <div class="user"><b>Agent / ISV / SI · P1</b><span>要可靠底座的集成商 —— Agent Harness + 渠道分成，可谈 Agent 单子。</span></div>
+      <div class="user"><b>已上云企业 · P2</b><span>账号账单一体，仅在「跨厂商调度」刚需时才切，难切入。</span></div>
+    </div>
+  </section>
+
+  <!-- 行动建议 -->
+  <section>
+    <div class="sec-title"><span class="no">6</span><h2>行动建议</h2></div>
+    <div class="action p0"><b>明确「受治理词元与智能体平台」定位，砍掉低价转售</b><span>收入重心转到私有化交付 + Agent 治理服务，不碰硅基流动的 -24% 价格战。</span></div>
+    <div class="action p0"><b>主打高合规行业，推「私有化 + 国产化 + 数据驻留」</b><span>这是国内 ToB 唯一刚需且竞品空白的方向。</span></div>
+    <div class="action p0"><b>把 Agent Harness 做成拳头产品</b><span>讲清「权限受控 / 可审计 / 可回滚」，直击企业不敢用 Agent 的痛点。</span></div>
+    <div class="action p1"><b>将「计费透明 / 模型保真 / SLA」产品化为信任标签</b><span>版本指纹、逐笔对账、失败不计费，对冲灰色中转站污名。</span></div>
+    <div class="action p1"><b>智能路由降本成效量化展示</b><span>切企业「多厂商调度降本」的诉求，而非只卖单价。</span></div>
+    <div class="action p2"><b>补齐国产全系模型覆盖 + 模型评测内容</b><span>弥补后发者的生态广度短板，建立开发者心智。</span></div>
+  </section>
+
+  <footer>
+    数据来源：centripol.com、openrouter.ai、tokenplus.cn、硅基流动公开数据、c114/36kr、至顶网《2026 国内 MaaS 盘点》、阿里云开发者社区选型复盘、Stripe 收购 OpenRouter 报道。数据截止 2026-12-01；非上市主体财务数据标注「未公开」。
+  </footer>
+
+</div>
+</body>
+</html>
